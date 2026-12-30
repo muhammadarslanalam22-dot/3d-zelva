@@ -1,0 +1,38 @@
+Extract zelva-skill.zip from my Downloads folder and install the skill for both Claude Code and Codex using the included scripts/sync.py. Then verify both installations.
+
+Use the local computer and keep the work private. If I attached the archive or gave you a different path, use that copy. If the archive is already unpacked, locate the folder containing zelva-skill/SKILL.md. The instructions below work in either Claude Code or Codex with local file access.
+
+1. Locate and inspect the release
+
+Detect Windows or macOS and resolve the current user's Downloads folder. Respect any redirected folder. On Windows, use the Downloads known folder or the actual location I gave you. On macOS, check "$HOME/Downloads". Support spaces and non-English folder names. Extract the archive into a new writable directory outside both clients. Keep the top-level zelva-skill folder. Use the directory containing that folder as the working directory for the commands below.
+
+Confirm the name in zelva-skill/SKILL.md and review zelva-skill/scripts/sync.py and zelva-skill/scripts/validate.py. The installer uses only the Python standard library. Choose an available Python 3.9 or newer. Prefer Python 3.13 for rendering. Use an existing interpreter by its full path if the launcher below is unavailable. Explain missing software and ask before downloading or installing additional packages.
+
+2. Install and verify
+
+On Windows, run these commands in PowerShell.
+
+py -3 -B "zelva-skill/scripts/validate.py"
+py -3 -B "zelva-skill/scripts/sync.py"
+py -3 -B "zelva-skill/scripts/sync.py" --check
+
+On macOS, run these commands in Terminal.
+
+python3 -B "zelva-skill/scripts/validate.py"
+python3 -B "zelva-skill/scripts/sync.py"
+python3 -B "zelva-skill/scripts/sync.py" --check
+
+Stop on a failed command and diagnose it before continuing. Use the current user's home directory. The Claude Code copy belongs in .claude/skills/zelva-skill and the Codex copy in .agents/skills/zelva-skill. The script backs up differing installations outside the discovery folders and compares all skill files. Preserve linked installations and unrelated skills.
+
+3. Check rendering separately
+
+A successful file installation can be verified before Blender is available. For rendering, use native CPython 3.13, the packages pinned in zelva-skill/requirements.txt, a graphics driver that supports Blender EEVEE, and FFmpeg with ffprobe on PATH. The pinned Blender package has builds for 64-bit Windows and Apple silicon on macOS 13 or later. On a Mac use an arm64 interpreter. On Intel Macs report the renderer limitation and keep the verified skill installation.
+
+Reuse a suitable isolated Python environment or create one outside the skill. If dependencies are missing and I approve the installation, use that interpreter with -m pip install -r "zelva-skill/requirements.txt". The bundled examples have recorded narration. Extra speech models are optional.
+
+With the rendering interpreter, run these commands. Replace PYTHON with the actual interpreter and OUT with a fresh writable output directory. In PowerShell, use the call operator & before a quoted executable path.
+
+PYTHON -B "zelva-skill/scripts/validate.py" --runtime
+PYTHON -B "zelva-skill/scripts/render.py" "OUT" --preview --sample 22 70 153 280
+
+Inspect the four preview images. Report the two install paths, backup paths if any, the file comparison and the rendering result separately. If client access is available, check discovery in a fresh session in each client. Otherwise say that discovery was not tested. Invoke /zelva-skill in Claude Code and $zelva-skill in Codex.
